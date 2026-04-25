@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reproductor HLS</title>
+
+    <link href="https://vjs.zencdn.net/7.15.4/video-js.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: white;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .video-container {
+            width: 80%;
+            max-width: 900px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Reproductor de Video HLS</h1>
+
+<div class="video-container">
+    <video
+            id="my-video"
+            class="video-js vjs-default-skin vjs-16-9 vjs-big-play-centered"
+            controls
+            preload="auto"
+            crossorigin="anonymous"
+            data-setup='{}'>
+        <source src="http://localhost:8080/hls/index.m3u8" type="application/x-mpegURL">
+        <p class="vjs-no-js">
+            Para ver este video, por favor habilita JavaScript o usa un navegador con soporte HLS.
+        </p>
+    </video>
+</div>
+
+<script src="https://vjs.zencdn.net/7.15.4/video.min.js"></script>
+
+</body>
+</html>
